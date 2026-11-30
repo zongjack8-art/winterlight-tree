@@ -1,0 +1,20 @@
+node_modules/
+dist/
+
+# Local configuration and credentials
+.env*
+.npmrc
+.cloudbase*
+.tcb*
+.tccli/
+.tencentcloud*
+cloudbaserc*
+cloudbase.config.*
+tcb-config.*
+credentials.*
+secrets.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.log

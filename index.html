@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05090d" />
+    <meta name="description" content="一棵由星尘点亮的圣诞树，以及藏在枝叶间的冬日相册。" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAH1SURBVFhHxZYhSARREIavWATDgQqCVzwMXlC4cMEDQQ0qhhMULlw4xHCCKIZDFBQUDkE4g4pBDAaxaNIiFjEYxHTNZrQZzU/+hQd7M2/f7gyHhi/sm9l5/5uZN7upru60+U9SdOGvUQvoSfexNR9R/moBjXqZrfk426+yNaASgNN8v5+YbHaI2VwMZjLmp3VuciPDzKYSsDBbDALWKjPMRuntHwiyBX9kAc9hu0rA5eFKEPD+YpPZLMiO9aNg3WZPJeDz+SgIhDJENZcF2YJQ+D9d1YPnsF0sYLww2nYaGtAFag/fyWKe2cQC9tYXWTqpjwucnq4BsYC3u902ASgH9XERdWNEAhCENhRAWahvUhILCF8nCq4X7jp9JwleAWiejeV583KzzTZ1gfJs1UomP5ZjsaJgAuamCqa5UzEfjw22gQS8j8zE3ZJAAGqLTb9ej1mgToB5ER4+TIAFqUOdaadraT0cBAfzNSkrgQVqMetvT9dYYB+Yeugb12ldRAoIg3EbHqkUDJlyaYJ9aJKQSIAFJaKbg7hG8yESAFyNqjm5RSzgurnK0k99JIgFVJem2wTg40R9JIgF0O+B6xMrQSwA4H5jc/QDtUlRCcBwgQDMCGqTohIg+SmNQyVA+lvuQyUAJP0Vi0MtoBOnB2oBneLfBfwC6/ICH0JInN4AAAAASUVORK5CYII=" />
+    <title>Merry Christmas · Winterlight</title>
+  </head>
+  <body>
+    <main id="app" data-theme="classic">
+      <canvas id="scene" aria-label="可旋转的 3D 粒子圣诞树"></canvas>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <aside id="wechat-camera-note" class="wechat-camera-note" aria-label="微信浏览器提示" hidden>
+        <span>请点击右上角，选择在默认浏览器中打开以启用摄像头</span>
+        <button id="dismiss-wechat-camera-note" type="button" aria-label="关闭微信浏览器提示">×</button>
+      </aside>
+
+      <header class="topbar">
+        <div class="wordmark">
+          <span class="wordmark-star" aria-hidden="true"></span>
+          <span>WINTERLIGHT</span>
+        </div>
+        <div class="themes" role="group" aria-label="场景主题">
+          <button class="theme" type="button" data-theme-choice="classic" aria-pressed="true">
+            <span class="swatch swatch-classic" aria-hidden="true"></span>红绿金
+          </button>
+          <button class="theme" type="button" data-theme-choice="gold" aria-pressed="false">
+            <span class="swatch swatch-gold" aria-hidden="true"></span>黑金
+          </button>
+          <button class="theme" type="button" data-theme-choice="ice" aria-pressed="false">
+            <span class="swatch swatch-ice" aria-hidden="true"></span>冰雪
+          </button>
+        </div>
+      </header>
+
+      <div class="greeting">
+        <h1>Merry Christmas</h1>
+        <div class="title-rule" aria-hidden="true"><i></i></div>
+      </div>
+
+      <p class="graphics-message" hidden>当前浏览器无法开启 3D 场景，仍可抽取冬日相册。</p>
+
+      <div class="flight-orb" aria-hidden="true" hidden></div>
+      <figure class="polaroid print" id="polaroid" hidden>
+        <canvas id="photo" role="img"></canvas>
+        <canvas id="photo-texture" role="img" hidden></canvas>
+        <figcaption>
+          <span id="photo-title"></span>
+          <span id="photo-index"></span>
+        </figcaption>
+      </figure>
+
+      <aside class="gesture-dock" aria-label="摄像头手势控制">
+        <section id="gesture-preview" class="gesture-preview" aria-label="手势预览" hidden>
+          <div id="gesture-feed" class="gesture-feed">
+            <video id="gesture-video" muted playsinline aria-label="镜像摄像头画面"></video>
+            <canvas id="gesture-skeleton" aria-hidden="true"></canvas>
+          </div>
+          <div class="gesture-readout">
+            <div id="gesture-mode">等待入镜</div>
+            <div class="gesture-hands">
+              <span class="gesture-hand">左手 <strong id="gesture-left">未检测</strong></span>
+              <span class="gesture-hand">右手 <strong id="gesture-right">未检测</strong></span>
+            </div>
+            <button id="gesture-calibrate" class="gesture-calibrate" type="button"
+              title="摄像头已输出镜像画面时切换" aria-pressed="false">镜像校准</button>
+          </div>
+        </section>
+        <p id="gesture-status" class="gesture-status" role="status" hidden></p>
+        <div class="gesture-actions">
+          <button id="gesture-toggle" class="gesture-button" type="button" aria-pressed="false">
+            <i class="camera-icon" aria-hidden="true"></i><span id="gesture-toggle-label">开启手势控制</span>
+          </button>
+          <button id="gesture-preview-toggle" class="gesture-button gesture-secondary" type="button"
+            aria-controls="gesture-preview" aria-expanded="true" hidden>收起预览</button>
+        </div>
+      </aside>
+
+      <aside class="mosaic-dock" aria-label="照片控制">
+        <p id="album-import-status" class="mosaic-status" role="status" hidden></p>
+        <p id="mosaic-status" class="mosaic-status" role="status" hidden></p>
+        <div class="mosaic-actions">
+          <label class="gesture-button mosaic-import">
+            拼图换图
+            <input id="mosaic-file" type="file" accept="image/*" />
+          </label>
+          <button id="mosaic-toggle" class="gesture-button" type="button" aria-pressed="false" disabled>显影</button>
+          <button id="mosaic-clear" class="gesture-button gesture-secondary" type="button" disabled>清空照片</button>
+          <button id="ui-hide" class="gesture-button gesture-secondary" type="button" aria-keyshortcuts="H">隐藏界面</button>
+          <label class="gesture-button mosaic-import">
+            相册换图
+            <input id="album-file" type="file" accept="image/*" multiple />
+          </label>
+          <button id="album-restore" class="gesture-button gesture-secondary" type="button" hidden>恢复默认</button>
+        </div>
+      </aside>
+      <button id="ui-restore" class="ui-restore" type="button" aria-label="恢复界面" aria-keyshortcuts="H" hidden></button>
+
+      <footer class="controls">
+        <div class="scene-controls">
+          <div class="scene-status" aria-live="polite">
+            <span class="status-light" aria-hidden="true"></span><span id="form-label">聚拢态</span>
+          </div>
+          <div class="mode-controls" aria-label="形态和视角控制">
+            <button id="hold" class="hint" type="button" aria-label="按住散开" aria-pressed="false">
+              <kbd>Space</kbd><span>按住散开</span>
+            </button>
+            <button id="lock" class="hint" type="button" aria-pressed="false" aria-label="锁定当前形态">
+              <kbd>T</kbd><span id="lock-label">锁定</span>
+            </button>
+            <span class="hint drag-hint"><i class="drag-icon" aria-hidden="true"></i>拖拽旋转</span>
+          </div>
+        </div>
+        <button id="draw" class="draw" type="button" aria-expanded="false" aria-controls="polaroid">
+          <i class="print-icon" aria-hidden="true"></i><span id="draw-label">抽取照片</span><kbd>E</kbd>
+        </button>
+        <div class="album-status">
+          <div class="mini-print" aria-hidden="true"><canvas id="album-preview" width="128" height="128"></canvas></div>
+          <div>
+            <div class="album-name">冬日相册</div>
+            <div id="album-count" class="album-count" aria-live="polite">01 / 09</div>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
